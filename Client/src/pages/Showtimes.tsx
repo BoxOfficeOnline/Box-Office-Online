@@ -40,7 +40,13 @@ export default function Showtimes() {
     const navigate = useNavigate()
     const [movies, setMovies] = useState<Movie[]>([])
     const [showings, setShowings] = useState<Showing[]>([])
-    const [date, setDate] = useState("")
+    const [date, setDate] = useState (() => {
+        const today = new Date()
+        const year = today.getFullYear()
+        const month = String(today.getMonth() + 1).padStart(2, "0")
+        const day = String(today.getDate()).padStart(2, "0")
+        return `${year}-${month}-${day}`
+    })
     const [theaters, setTheaters] = useState<Theater[]>([])
     const [selectedTheaterId, setSelectedTheaterId] =
         useState(getSelectedTheaterId)
